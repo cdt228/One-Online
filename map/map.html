@@ -2,222 +2,412 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Under Development</title>
-
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Poppins', sans-serif;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(135deg, #080c24, #111b42, #25104a);
-            overflow: hidden;
-            color: #fff;
-            padding: 20px;
-        }
-
-        .background-circle {
-            position: absolute;
-            width: 350px;
-            height: 350px;
-            border-radius: 50%;
-            filter: blur(100px);
-            opacity: 0.4;
-            animation: float 6s infinite alternate;
-        }
-
-        .circle1 {
-            background: #6548ff;
-            top: -100px;
-            left: -100px;
-        }
-
-        .circle2 {
-            background: #00c8ff;
-            bottom: -120px;
-            right: -100px;
-        }
-
-        @keyframes float {
-            from { transform: translateY(0); }
-            to { transform: translateY(50px); }
-        }
-
-        .container {
-            position: relative;
-            z-index: 2;
-            width: 100%;
-            max-width: 750px;
-            text-align: center;
-            padding: 55px 30px;
-            border: 1px solid rgba(255,255,255,0.15);
-            border-radius: 25px;
-            background: rgba(255,255,255,0.07);
-            backdrop-filter: blur(15px);
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-            animation: appear 1s ease;
-        }
-
-        @keyframes appear {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .icon {
-            font-size: 65px;
-            margin-bottom: 20px;
-            display: inline-block;
-            animation: rotate 4s linear infinite;
-        }
-
-        @keyframes rotate {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        .tag {
-            display: inline-block;
-            padding: 8px 20px;
-            border: 1px solid rgba(0,255,200,0.5);
-            border-radius: 50px;
-            color: #00ffd0;
-            font-size: 12px;
-            letter-spacing: 3px;
-            margin-bottom: 25px;
-        }
-
-        h1 {
-            font-size: clamp(32px, 7vw, 55px);
-            font-weight: 800;
-            line-height: 1.2;
-            margin-bottom: 20px;
-            background: linear-gradient(90deg, #fff, #7be7ff, #a78bfa);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        p {
-            font-size: 15px;
-            line-height: 1.9;
-            color: #c5cce5;
-            max-width: 550px;
-            margin: 0 auto 30px;
-        }
-
-        .progress-area {
-            max-width: 400px;
-            margin: 30px auto;
-            text-align: left;
-        }
-
-        .progress-text {
-            display: flex;
-            justify-content: space-between;
-            font-size: 12px;
-            color: #cbd5e1;
-            margin-bottom: 10px;
-        }
-
-        .progress-bar {
-            height: 7px;
-            background: rgba(255,255,255,0.15);
-            border-radius: 20px;
-            overflow: hidden;
-        }
-
-        .progress {
-            width: 70%;
-            height: 100%;
-            border-radius: 20px;
-            background: linear-gradient(90deg, #00d9ff, #9b5cff);
-            animation: loading 2s ease;
-        }
-
-        @keyframes loading {
-            from { width: 0; }
-            to { width: 70%; }
-        }
-
-        .footer {
-            margin-top: 40px;
-            font-size: 12px;
-            color: #8994b5;
-        }
-
-        .footer span {
-            color: #00d9ff;
-        }
-
-        @media(max-width: 500px) {
-            .container {
-                padding: 40px 20px;
-            }
-
-            .icon {
-                font-size: 50px;
-            }
-
-            p {
-                font-size: 13px;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Network Map | ONE ONLINE</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--bg:#f3f6fb;--panel:#fff;--text:#172033;--muted:#718096;--line:#e2e8f0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--text)}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:13px 17px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-size:17px;font-weight:800}
+.sub{font-size:11px;color:var(--muted);margin-top:4px}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stat{background:#f6f8fc;border:1px solid var(--line);border-radius:10px;padding:8px 13px;min-width:80px}
+.stat b{display:block;font-size:18px}
+.stat small{color:var(--muted)}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+button{border:0;border-radius:8px;padding:10px 13px;font-weight:700;cursor:pointer;background:#e9eef7;color:#26344b}
+button.primary{background:#2563eb;color:#fff}
+button.green{background:#0f9d70;color:#fff}
+button.red{background:#fee2e2;color:#b91c1c}
+#map{height:calc(100vh - 128px);min-height:430px;width:100%;z-index:1;background:#e9eef4}
+#map.network-mode{background-color:#101a2b;background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:32px 32px}
+.marker{width:36px;height:36px;border:3px solid white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 2px 9px #0005}
+.hint{position:absolute;z-index:500;bottom:18px;left:50%;transform:translateX(-50%);background:#172033;color:white;padding:9px 14px;border-radius:9px;font-size:12px;box-shadow:0 3px 15px #0002;max-width:90%;text-align:center}
+.modalback{display:none;position:fixed;inset:0;background:#0b1428aa;z-index:2000;align-items:center;justify-content:center;padding:15px}
+.modalback.show{display:flex}
+.modal{background:#fff;width:min(480px,100%);max-height:90vh;overflow:auto;border-radius:15px;padding:19px;box-shadow:0 15px 50px #0004}
+.modal h3{margin:0 0 15px;font-size:18px}
+.field{margin:11px 0}
+.field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:#475569}
+.field input,.field select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:white;color:#172033}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modalfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;flex-wrap:wrap}
+.infoLine{padding:9px 0;border-bottom:1px solid #edf0f5;font-size:13px;overflow-wrap:anywhere}
+.infoLine span{color:#64748b;display:inline-block;min-width:115px}
+.infoActions{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}
+.modeLabel{font-size:11px;font-weight:bold;color:#475569;background:#eef2ff;padding:7px 10px;border-radius:8px}
+@media(max-width:650px){
+ .top{align-items:flex-start}.stats{width:100%}.stat{flex:1;min-width:65px}
+ .actions{width:100%}.actions button{flex:1;font-size:11px;padding:9px 5px}
+ #map{height:calc(100vh - 205px);min-height:400px}
+ .grid{grid-template-columns:1fr}
+}
+</style>
 </head>
-
 <body>
 
-    <div class="background-circle circle1"></div>
-    <div class="background-circle circle2"></div>
+<header class="top">
+ <div>
+  <div class="brand">🗺️ ONE ONLINE | NETWORK MAP</div>
+  <div class="sub">Demo Mode · Browser Local Storage</div>
+ </div>
+ <div class="stats" id="stats"></div>
+ <div class="actions">
+  <span class="modeLabel" id="modeLabel">ROAD MODE</span>
+  <button onclick="window.location.href='setting.html'">⚙️ Map Settings</button>
+ </div>
+ <div class="actions" id="addButtons"></div>
+</header>
 
-    <div class="container">
+<div id="map"></div>
+<div class="hint" id="hint">Map Ready · Select a marker to view details</div>
 
-        <div class="icon">⚙️</div>
+<div class="modalback" id="formModal">
+ <div class="modal">
+  <h3 id="formTitle">Add Item</h3>
+  <form id="entityForm">
+   <input type="hidden" id="entityId">
+   <input type="hidden" id="entityType">
+   <div id="dynamicFields"></div>
+   <div class="modalfoot">
+    <button type="button" onclick="closeModal('formModal')">Cancel</button>
+    <button class="primary" type="submit">Save Item</button>
+   </div>
+  </form>
+ </div>
+</div>
 
-        <div class="tag">COMING SOON</div>
+<div class="modalback" id="infoModal">
+ <div class="modal">
+  <h3 id="infoTitle">Item Details</h3>
+  <div id="infoBody"></div>
+  <div class="infoActions" id="infoActions"></div>
+  <div class="modalfoot"><button onclick="closeModal('infoModal')">Close</button></div>
+ </div>
+</div>
 
-        <h1>This Site Is<br>Under Development</h1>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const ITEMS_KEY='one_online_map_items_v1';
+const DATA_KEY='one_online_map_data_v1';
+const VIEW_KEY='one_online_map_view_v1';
 
-        <p>
-            We're working hard to bring you something amazing!
-            Our website is currently under development.
-            We'll be launching soon. Stay tuned!
-        </p>
+const DEFAULT_ITEMS=[
+ {id:'pole',name:'Pole',icon:'📡',color:'#16a34a',enabled:true},
+ {id:'customer',name:'Customer',icon:'👤',color:'#2563eb',enabled:true},
+ {id:'subbox',name:'Sub Box',icon:'📦',color:'#d97706',enabled:true}
+];
 
-        <div class="progress-area">
-            <div class="progress-text">
-                <span>Development Progress</span>
-                <span>70%</span>
-            </div>
+let itemTypes=[],entities=[],markers={},lines=[];
+let activeType=null,placing=false,editId=null;
 
-            <div class="progress-bar">
-                <div class="progress"></div>
-            </div>
-        </div>
+const map=L.map('map',{zoomControl:true}).setView([22.3575,91.7850],16);
 
-        <div class="footer">
-            © 2026 All Rights Reserved.
-            <br>
-            <span>Thank you for your patience ❤️</span>
-        </div>
+const roadLayer=L.tileLayer(
+ 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+ {maxZoom:20,attribution:'© OpenStreetMap'}
+);
+const satelliteLayer=L.tileLayer(
+ 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+ {maxZoom:19,attribution:'Tiles © Esri'}
+);
+const hybridLabels=L.tileLayer(
+ 'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
+ {maxZoom:19,attribution:'Labels © Esri'}
+);
 
-    </div>
+let currentBaseLayer=null;
 
+function read(key,fallback){
+ try{
+  const value=localStorage.getItem(key);
+  return value?JSON.parse(value):fallback;
+ }catch(e){return fallback}
+}
+function saveData(){localStorage.setItem(DATA_KEY,JSON.stringify(entities))}
+function esc(s){
+ return String(s??'').replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+function typeOf(id){
+ return itemTypes.find(x=>x.id===id)||{
+  id,name:id,icon:'📍',color:'#64748b',enabled:true
+ };
+}
+function loadTypes(){
+ const saved=read(ITEMS_KEY,null);
+ itemTypes=Array.isArray(saved)&&saved.length?saved:DEFAULT_ITEMS.map(x=>({...x}));
+ if(!saved)localStorage.setItem(ITEMS_KEY,JSON.stringify(itemTypes));
+}
+function seedDemo(){
+ const saved=read(DATA_KEY,null);
+ if(Array.isArray(saved)){entities=saved;return}
+ entities=[
+  {id:'p1',typeId:'pole',name:'Pole 01',lat:22.3569,lng:91.7832,sourceId:'',fields:{address:'Demo Road, Chattogram'}},
+  {id:'p2',typeId:'pole',name:'Pole 02',lat:22.3590,lng:91.7870,sourceId:'p1',fields:{address:'Demo Area'}},
+  {id:'b1',typeId:'subbox',name:'Sub Box 01',lat:22.3579,lng:91.7852,sourceId:'p1',fields:{fiberName:'Main Fiber',fiberCode:'F-001',fiberMeter:'120m'}},
+  {id:'c1',typeId:'customer',name:'Demo Customer',lat:22.3572,lng:91.7842,sourceId:'b1',fields:{ip:'192.168.1.10',address:'Demo Address',connectionType:'Fiber'}}
+ ];
+ saveData();
+}
+
+// MAP MODE: ROAD / SATELLITE / HYBRID / NETWORK
+function applyMapView(){
+ let mode=read(VIEW_KEY,'road');
+ if(!['road','satellite','hybrid','network'].includes(mode))mode='road';
+
+ if(currentBaseLayer)map.removeLayer(currentBaseLayer);
+ map.removeLayer(hybridLabels);
+ currentBaseLayer=null;
+
+ const mapEl=document.getElementById('map');
+ mapEl.classList.toggle('network-mode',mode==='network');
+
+ if(mode==='road'){
+  currentBaseLayer=roadLayer;roadLayer.addTo(map);
+ }else if(mode==='satellite'){
+  currentBaseLayer=satelliteLayer;satelliteLayer.addTo(map);
+ }else if(mode==='hybrid'){
+  currentBaseLayer=satelliteLayer;satelliteLayer.addTo(map);
+  hybridLabels.addTo(map);
+ }
+ // Network Mode intentionally adds no tile layer.
+ document.getElementById('modeLabel').textContent=mode.toUpperCase()+' MODE';
+ setTimeout(()=>map.invalidateSize(),100);
+}
+window.addEventListener('storage',ev=>{
+ if(ev.key===VIEW_KEY)applyMapView();
+ if(ev.key===ITEMS_KEY){loadTypes();draw();}
+ if(ev.key===DATA_KEY){entities=read(DATA_KEY,[]);draw();}
+});
+window.addEventListener('focus',()=>{
+ loadTypes();
+ applyMapView();
+ draw();
+});
+
+function makeIcon(t){
+ return L.divIcon({
+  className:'',
+  html:`<div class="marker" style="background:${esc(t.color)}">${esc(t.icon)}</div>`,
+  iconSize:[36,36],iconAnchor:[18,18]
+ });
+}
+function updateStats(){
+ let html='';
+ const counts=itemTypes.filter(t=>['pole','customer','subbox'].includes(t.id))
+  .map(t=>({name:t.name,count:entities.filter(e=>e.typeId===t.id).length}));
+ counts.push({name:'Total',count:entities.length});
+ counts.forEach(x=>{
+  html+=`<div class="stat"><b>${x.count}</b><small>${esc(x.name)}</small></div>`;
+ });
+ document.getElementById('stats').innerHTML=html;
+}
+function renderAddButtons(){
+ const box=document.getElementById('addButtons');
+ box.innerHTML='';
+ itemTypes.filter(t=>t.enabled!==false).forEach(t=>{
+  const b=document.createElement('button');
+  b.className='primary';
+  b.textContent=`${t.icon} + ${t.name}`;
+  b.onclick=()=>startAdd(t.id);
+  box.appendChild(b);
+ });
+}
+function draw(){
+ Object.values(markers).forEach(m=>map.removeLayer(m));
+ markers={};
+ lines.forEach(l=>map.removeLayer(l));
+ lines=[];
+
+ entities.forEach(e=>{
+  const t=typeOf(e.typeId);
+  if(t.enabled===false)return;
+
+  const marker=L.marker([e.lat,e.lng],{
+   icon:makeIcon(t),draggable:true
+  }).addTo(map);
+
+  marker.on('click',()=>showInfo(e.id));
+  marker.on('dragend',ev=>{
+   const p=ev.target.getLatLng();
+   e.lat=p.lat;e.lng=p.lng;
+   saveData();drawLines();
+  });
+  marker.bindTooltip(`${t.name}: ${e.name}`);
+  markers[e.id]=marker;
+ });
+ drawLines();
+ updateStats();
+ renderAddButtons();
+}
+function drawLines(){
+ lines.forEach(l=>map.removeLayer(l));
+ lines=[];
+
+ entities.forEach(e=>{
+  if(!e.sourceId)return;
+  const source=entities.find(x=>x.id===e.sourceId);
+  if(!source)return;
+
+  const childType=typeOf(e.typeId);
+  const parentType=typeOf(source.typeId);
+  const line=L.polyline(
+   [[source.lat,source.lng],[e.lat,e.lng]],
+   {color:childType.color||parentType.color||'#64748b',weight:4,opacity:.9}
+  ).addTo(map);
+  line.bindTooltip(`${source.name} → ${e.name}`);
+  lines.push(line);
+ });
+}
+
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+function openModal(id){document.getElementById(id).classList.add('show')}
+function setHint(s){document.getElementById('hint').textContent=s}
+
+function startAdd(typeId){
+ const t=itemTypes.find(x=>x.id===typeId&&x.enabled!==false);
+ if(!t)return;
+ activeType=typeId;
+ placing=true;
+ editId=null;
+ setHint('Map-এর উপর ক্লিক করে '+t.name+'-এর Location নির্বাচন করুন');
+}
+map.on('click',ev=>{
+ if(!placing||!activeType)return;
+ const lat=ev.latlng.lat,lng=ev.latlng.lng;
+ placing=false;
+ setHint('Location selected · Form পূরণ করে Save করুন');
+ openForm(activeType,null,lat,lng);
+});
+
+function sourceOptions(current){
+ let options='<option value="">No connection</option>';
+ entities.filter(e=>e.id!==editId).forEach(e=>{
+  options+=`<option value="${esc(e.id)}" ${e.id===current?'selected':''}>${esc(typeOf(e.typeId).name)} — ${esc(e.name)}</option>`;
+ });
+ return options;
+}
+function openForm(typeId,entity,lat,lng){
+ editId=entity?entity.id:null;
+ const t=typeOf(typeId);
+ document.getElementById('formTitle').textContent=(entity?'Edit ':'Add ')+t.name;
+ document.getElementById('entityId').value=entity?.id||'';
+ document.getElementById('entityType').value=typeId;
+ const f=entity?.fields||{};
+
+ let html=`
+ <div class="field"><label>${esc(t.name)} Name *</label>
+ <input name="name" required value="${esc(entity?.name||'')}"></div>
+ <div class="grid">
+  <div class="field"><label>Latitude *</label>
+   <input name="lat" type="number" step="any" required value="${entity?.lat??lat??''}"></div>
+  <div class="field"><label>Longitude *</label>
+   <input name="lng" type="number" step="any" required value="${entity?.lng??lng??''}"></div>
+ </div>`;
+
+ if(typeId==='customer'){
+  html+=`
+  <div class="field"><label>IP Address</label><input name="ip" value="${esc(f.ip||'')}"></div>
+  <div class="field"><label>Address</label><input name="address" value="${esc(f.address||'')}"></div>
+  <div class="field"><label>Connection Type</label>
+   <select name="connectionType">
+   ${['Fiber','UTP Cable','Wireless'].map(x=>`<option ${f.connectionType===x?'selected':''}>${x}</option>`).join('')}
+   </select>
+  </div>`;
+ }else if(typeId==='subbox'){
+  html+=`
+  <div class="field"><label>Fiber Name</label><input name="fiberName" value="${esc(f.fiberName||'')}"></div>
+  <div class="grid">
+   <div class="field"><label>Fiber Code</label><input name="fiberCode" value="${esc(f.fiberCode||'')}"></div>
+   <div class="field"><label>Fiber Meter</label><input name="fiberMeter" value="${esc(f.fiberMeter||'')}"></div>
+  </div>`;
+ }else{
+  html+=`<div class="field"><label>Address / Note</label><input name="address" value="${esc(f.address||'')}"></div>`;
+ }
+
+ html+=`
+ <div class="field"><label>Connected From</label>
+ <select name="sourceId">${sourceOptions(entity?.sourceId||'')}</select></div>`;
+
+ document.getElementById('dynamicFields').innerHTML=html;
+ openModal('formModal');
+}
+document.getElementById('entityForm').addEventListener('submit',ev=>{
+ ev.preventDefault();
+ const form=new FormData(ev.target);
+ const typeId=document.getElementById('entityType').value;
+ const id=document.getElementById('entityId').value||('e'+Date.now());
+ const old=entities.find(e=>e.id===id);
+ const fields={};
+
+ ['ip','address','connectionType','fiberName','fiberCode','fiberMeter'].forEach(k=>{
+  if(form.has(k))fields[k]=form.get(k);
+ });
+
+ const obj={
+  id,typeId,name:String(form.get('name')).trim(),
+  lat:Number(form.get('lat')),lng:Number(form.get('lng')),
+  sourceId:form.get('sourceId')||'',fields
+ };
+
+ if(!Number.isFinite(obj.lat)||!Number.isFinite(obj.lng)){
+  alert('Valid Latitude এবং Longitude দিতে হবে');return;
+ }
+ if(old)entities=entities.map(e=>e.id===id?obj:e);
+ else entities.push(obj);
+
+ saveData();draw();closeModal('formModal');
+ setHint('Saved successfully · Demo data');
+});
+
+function showInfo(id){
+ const e=entities.find(x=>x.id===id);
+ if(!e)return;
+ const t=typeOf(e.typeId),f=e.fields||{};
+
+ document.getElementById('infoTitle').textContent=t.icon+' '+e.name;
+ let rows=`
+ <div class="infoLine"><span>Type</span>${esc(t.name)}</div>
+ <div class="infoLine"><span>Latitude</span>${e.lat.toFixed(6)}</div>
+ <div class="infoLine"><span>Longitude</span>${e.lng.toFixed(6)}</div>
+ <div class="infoLine"><span>Connected From</span>${esc(e.sourceId?getName(e.sourceId):'No connection')}</div>`;
+
+ Object.entries(f).forEach(([k,v])=>{
+  if(v)rows+=`<div class="infoLine"><span>${esc(k.replace(/[A-Z]/g,m=>' '+m).replace(/^./,m=>m.toUpperCase()))}</span>${esc(v)}</div>`;
+ });
+ document.getElementById('infoBody').innerHTML=rows;
+ document.getElementById('infoActions').innerHTML=`
+ <button class="primary" onclick="editEntity('${esc(id)}')">✏️ Edit</button>
+ <button class="red" onclick="deleteEntity('${esc(id)}')">Delete</button>`;
+ openModal('infoModal');
+}
+function getName(id){
+ const e=entities.find(x=>x.id===id);
+ return e?e.name:'Not connected';
+}
+function editEntity(id){
+ const e=entities.find(x=>x.id===id);
+ if(!e)return;
+ closeModal('infoModal');
+ openForm(e.typeId,e,e.lat,e.lng);
+}
+function deleteEntity(id){
+ if(!confirm('এই Item Delete করতে চান?'))return;
+ entities=entities.filter(e=>e.id!==id);
+ entities.forEach(e=>{if(e.sourceId===id)e.sourceId=''});
+ saveData();draw();closeModal('infoModal');
+ setHint('Item deleted');
+}
+
+loadTypes();
+seedDemo();
+applyMapView();
+draw();
+</script>
 </body>
 </html>
