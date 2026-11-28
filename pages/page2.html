@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Under Development</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #080c24, #111b42, #25104a);
+            overflow: hidden;
+            color: #fff;
+            padding: 20px;
+        }
+
+        .background-circle {
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.4;
+            animation: float 6s infinite alternate;
+        }
+
+        .circle1 {
+            background: #6548ff;
+            top: -100px;
+            left: -100px;
+        }
+
+        .circle2 {
+            background: #00c8ff;
+            bottom: -120px;
+            right: -100px;
+        }
+
+        @keyframes float {
+            from { transform: translateY(0); }
+            to { transform: translateY(50px); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 750px;
+            text-align: center;
+            padding: 55px 30px;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 25px;
+            background: rgba(255,255,255,0.07);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: appear 1s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .icon {
+            font-size: 65px;
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: rotate 4s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 8px 20px;
+            border: 1px solid rgba(0,255,200,0.5);
+            border-radius: 50px;
+            color: #00ffd0;
+            font-size: 12px;
+            letter-spacing: 3px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: clamp(32px, 7vw, 55px);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #fff, #7be7ff, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p {
+            font-size: 15px;
+            line-height: 1.9;
+            color: #c5cce5;
+            max-width: 550px;
+            margin: 0 auto 30px;
+        }
+
+        .progress-area {
+            max-width: 400px;
+            margin: 30px auto;
+            text-align: left;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #cbd5e1;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            height: 7px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress {
+            width: 70%;
+            height: 100%;
+            border-radius: 20px;
+            background: linear-gradient(90deg, #00d9ff, #9b5cff);
+            animation: loading 2s ease;
+        }
+
+        @keyframes loading {
+            from { width: 0; }
+            to { width: 70%; }
+        }
+
+        .footer {
+            margin-top: 40px;
+            font-size: 12px;
+            color: #8994b5;
+        }
+
+        .footer span {
+            color: #00d9ff;
+        }
+
+        @media(max-width: 500px) {
+            .container {
+                padding: 40px 20px;
+            }
+
+            .icon {
+                font-size: 50px;
+            }
+
+            p {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="background-circle circle1"></div>
+    <div class="background-circle circle2"></div>
+
+    <div class="container">
+
+        <div class="icon">⚙️</div>
+
+        <div class="tag">COMING SOON</div>
+
+        <h1>This Site Is<br>Under Development</h1>
+
+        <p>
+            We're working hard to bring you something amazing!
+            Our website is currently under development.
+            We'll be launching soon. Stay tuned!
+        </p>
+
+        <div class="progress-area">
+            <div class="progress-text">
+                <span>Development Progress</span>
+                <span>70%</span>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress"></div>
+            </div>
+        </div>
+
+        <div class="footer">
+            © 2026 All Rights Reserved.
+            <br>
+            <span>Thank you for your patience ❤️</span>
+        </div>
+
+    </div>
+
+</body>
+</html>
