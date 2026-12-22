@@ -365,6 +365,9 @@ button{cursor:pointer}
       <button class="nav-item" data-page="email-template">
         <i class="fa-solid fa-file-lines"></i><span>Email Template</span>
       </button>
+      <button class="nav-item" data-page="email-send">
+        <i class="fa-solid fa-file-lines"></i><span>Email Send</span>
+      </button>
       <button class="nav-item" data-page="email-history">
         <i class="fa-solid fa-clock-rotate-left"></i><span>Email History</span>
       </button>
@@ -643,6 +646,7 @@ const PAGE_CONFIG = {
   "delete-stock":{title:"Delete Stock",file:"stock/delete-stock.html"},
   "use-stock":{title:"Use Stock",file:"stock/use-stock.html"},
   "email-settings":{title:"Email Settings",file:"email/email-settings.html"},
+  "email-send":{title:"Email Send",file:"email/email-send.html"},
   "email-template":{title:"Email Template",file:"email/email-template.html"},
   "email-history":{title:"Email History",file:"email/email-history.html"},
   "map-entry":{title:"Map Entry",file:"map/map-entry.html"},
@@ -822,6 +826,21 @@ function publishAuthBridge(){
     getRole:()=>isSystemAdmin() ? "SUPER_ADMIN" : getRole().toUpperCase(),
     getPermissions:()=>userPermissions.slice(),
     isSystemAdmin:()=>isSystemAdmin(),
+    getAccessToken:async function(){
+      if(!currentUser){
+        throw new Error("Please sign in again.");
+      }
+      const {data,error} = await sb.auth.getSession();
+      if(error)throw error;
+      const session = data?.session;
+      if(!session || !session.access_token){
+        throw new Error("Login session expired. Please sign in again.");
+      }
+      if(session.user.id !== currentUser.id){
+        throw new Error("Invalid login session.");
+      }
+      return session.access_token;
+    },
     api:async(action,payload={})=>{
       if(!currentUser)throw new Error("Please sign in again.");
       if(!isSystemAdmin())throw new Error("Only System Admin can manage accounts.");
